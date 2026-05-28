@@ -7,7 +7,7 @@ dotenv.config();
 const dbUri = process.env.MONGODB_URL;
 
 if (!dbUri) {
-  throw new Error("RITICAL: MONGODB_URL environment varaible is missing");
+  throw new Error("CRITICAL: MONGODB_URL environment varaible is missing");
 }
 
 const mongooseOptions = {
@@ -17,13 +17,11 @@ const mongooseOptions = {
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(dbUri, mongooseOptions);
-    console.log(
-      `Mongodb conneccted successfully on host ${conn.connection.host}`,
-      conn,
-    );
+    await mongoose.connect(dbUri, mongooseOptions);
+    console.log("MongoDB connected successfully");
   } catch (err) {
     console.error("Failed to connect MongoDB Database", err.message);
+    process.exit(1);
   }
 };
 

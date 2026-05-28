@@ -1,4 +1,4 @@
-import asyncHandler from "../../utils/asyncHandler";
+import asyncHandler from "../../utils/asyncHandler.js";
 import * as userService from "./user.service.js";
 
 export const registerUSerController = asyncHandler(async (req, res) => {

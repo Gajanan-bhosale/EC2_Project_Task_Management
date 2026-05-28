@@ -10,9 +10,9 @@ export const registerUser = async (userdata) => {
     throw new ApiError(400, "All fields are required");
   }
 
-  const existingUser = await User.findOne({ $or: [{ username }, { email }] });
+  const existingUser = await User.findOne({ username });
 
-  if (!existingUser) {
+  if (existingUser) {
     throw new ApiError(409, "User already exists.");
   }
 

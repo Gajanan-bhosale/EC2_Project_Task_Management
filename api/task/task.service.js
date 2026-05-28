@@ -2,7 +2,7 @@ import Task from "./task.model.js";
 import ApiError from "../../utils/ApiError.js";
 import mongoose from "mongoose";
 
-export const createTask = async (payload) => {
+export const createTask = async (payload, userId) => {
   const { title, description, priority, dueDate } = payload;
 
   if (!title || !description || !dueDate) {
@@ -14,6 +14,7 @@ export const createTask = async (payload) => {
     description,
     priority,
     dueDate,
+    user: userId,
   });
 
   return task;
@@ -34,7 +35,7 @@ export const getTasks = async (page = 1, limit = 50) => {
   const taskList = await Task.find(filter)
     .limit(limit)
     .skip(skip)
-    .populate("user", "name email");
+    .populate("user", "username email");
 
   if (taskList.length === 0) {
     throw new ApiError(404, "No any task listed");

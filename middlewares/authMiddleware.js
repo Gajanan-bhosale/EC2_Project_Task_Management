@@ -1,15 +1,13 @@
 import User from "../api/user/user.model.js";
 import jwt from "jsonwebtoken";
-import dotenv from "dotenv";
-
-dotenv.config();
 
 const authMiddleware = async (req, res, next) => {
   try {
     const token =
-      req.cookie?.refreshToken ||
-      req.headers.authorization?.replace("bearer", "");
+      req.cookies?.refreshToken ||
+      req.headers.authorization?.replace("Bearer ", "");
 
+    // Check token
     if (!token) {
       return res.status(401).json({
         success: false,
@@ -17,8 +15,10 @@ const authMiddleware = async (req, res, next) => {
       });
     }
 
-    const decodedToken = jwt.verify(token, process.env.SECRET_REFRESH_TOKEN);
+    // Verify token
+    const decodedToken = jwt.verify(token, process.env.SECRET_ACCESS_TOKEN);
 
+    // Find user
     const user = await User.findById(decodedToken._id).select("-password");
 
     if (!user) {
@@ -28,7 +28,9 @@ const authMiddleware = async (req, res, next) => {
       });
     }
 
+    // Attach user to request
     req.user = user;
+
     next();
   } catch (error) {
     return res.status(401).json({

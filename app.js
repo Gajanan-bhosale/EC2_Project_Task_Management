@@ -1,9 +1,11 @@
 import express from "express";
 import cors from "cors";
-import connectDB from "./config/db";
-import errorMiddleware from "./middlewares/errorMiddleware";
+import connectDB from "./config/db.js";
+// import errorMiddleware from "./middlewares/errorMiddleware.js";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
+import authRoute from "./api/user/user.route.js";
+import taskRoute from "./api/task/task.route.js";
 
 dotenv.config();
 
@@ -17,7 +19,11 @@ app.use(cors());
 
 app.use(cookieParser());
 
-app.use(errorMiddleware);
+app.use("/api/v1/auth", authRoute);
+app.use("/api/v1/task", taskRoute);
+
+// app.use(errorMiddleware);
+
 const PORT = process.env.PORT;
 
 if (!PORT) {

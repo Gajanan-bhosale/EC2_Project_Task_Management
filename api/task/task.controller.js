@@ -1,9 +1,10 @@
 import * as taskService from "./task.service.js";
-import { asyncHandler } from "../../utils/asyncHandler.js";
+import asyncHandler from "../../utils/asyncHandler.js";
 
 export const creatTaskController = asyncHandler(async (req, res) => {
-  const task = await taskService.createTask(req.body);
+  const userId = req.user._id;
 
+  const task = await taskService.createTask(req.body, userId);
   return res.status(201).json({
     success: true,
     message: "Task created successfully",
